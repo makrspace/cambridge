@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cambridge House</title>
+<script>(function(d){d.classList.add("js");setTimeout(function(){d.classList.add("shown")},5000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap">
+<style>
+/* Layout: an invitation held on one screen, with no scrolling. It opens in the dark: a morning glory vine draws itself up the right side in pale X-ray lines while the words arrive. The buds open into trumpets and the dawn comes out of them: light spreads from each flower across the page, which settles on cool paper with the request button as the darkest thing on it. Caslon carries the name and the said lines; Inter carries the statement and the facts. */
+:root{
+  --fg:242 242 240;
+  --inv:11 11 11;
+  --bg-a:11 11 11;
+  --bg-b:11 11 11;
+  --dark:1;
+  --lit:0;
+  --grain:.06;
+  --noise:.1;
+  --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
+  --serif:"Libre Caslon Text",Georgia,serif;
+  color-scheme:dark;
+}
+:root,.blk,.tone{--w100:rgb(var(--fg));--w85:rgb(var(--fg) / .86);--w60:rgb(var(--fg) / .64);--w42:rgb(var(--fg) / .44);--hair:rgb(var(--fg) / .18);--ink:rgb(var(--inv))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:rgb(var(--bg-b))}
+body{margin:0;background:rgb(var(--bg-b));color:var(--w100);font-family:var(--sans);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+
+/* The stage: background light, the vine, paper grain, then the words. The script sets the colours as the dawn comes up. */
+.stage{position:relative;height:100vh;height:100svh;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(to bottom,rgb(var(--bg-a)),rgb(var(--bg-b)))}
+.sheen,.glow,.grain{position:absolute;inset:0;pointer-events:none}
+.sheen{background:radial-gradient(64rem 40rem at 12% -12%,rgba(242,242,240,.07),transparent 62%);opacity:var(--dark)}
+.glow{background:radial-gradient(48vmax 44vmax at 70% 46%,rgba(255,255,252,.5),transparent 70%);opacity:var(--lit)}
+.grain{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:var(--grain)}
+.vine{position:absolute;top:1%;right:-50%;height:102%;width:auto;aspect-ratio:790/1000;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 34%);mask-image:linear-gradient(to right,transparent,#000 34%)}
+/* A second, moving layer of grain in the flower's own blues. It jumps to a new position about nine times a second, like film. One grain is exactly one screen pixel, so nothing is stretched into a pattern. */
+.noise{position:absolute;inset:-160px;pointer-events:none;background-size:384px 384px;image-rendering:pixelated;opacity:var(--noise);animation:static 1.1s steps(1) infinite}
+@keyframes static{0%{transform:translate(0,0)}10%{transform:translate(-96px,64px)}20%{transform:translate(72px,-120px)}30%{transform:translate(-136px,-48px)}40%{transform:translate(56px,128px)}50%{transform:translate(120px,-24px)}60%{transform:translate(-64px,-128px)}70%{transform:translate(-24px,96px)}80%{transform:translate(136px,72px)}90%{transform:translate(-112px,16px)}100%{transform:translate(0,0)}}
+
+/* The words wait, hidden, until the script brings them in. If the script never runs, they show after a few seconds. */
+/* While the light is spreading, each line of words is filled with a copy of that light. */
+.dawn .ink{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat}
+.dawn dt.ink{padding-right:.12em;margin-right:-.12em}
+.js .blk{opacity:0}
+.js.shown .blk{opacity:1}
+
+/* One screen: type and spacing scale with the viewport's height as well as its width. */
+.invite{position:relative;min-height:100vh;min-height:100svh;height:100%;display:flex;align-items:center;padding-block:clamp(1rem,5vh,4rem);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{width:100%;max-width:44rem;margin-inline:auto}
+h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,min(10.5vw,10.5vh),7.6rem);line-height:.94;letter-spacing:-.025em;color:var(--w100)}
+h1 span{display:block}
+h1 .i{font-family:var(--serif);font-style:italic;font-size:.9em;padding-left:1em;letter-spacing:-.045em}
+.tag{margin:min(1.3rem,1.8vh) 0 0;font-weight:500;font-size:clamp(.85rem,min(1.5vw,2vh),1.1rem);letter-spacing:.01em;color:var(--w60)}
+.lede{margin:min(2.6rem,3vh) 0 0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.2rem,min(3.3vw,3.8vh),2.3rem);line-height:1.2;letter-spacing:-.02em;color:var(--w85)}
+.statement{margin:min(2rem,2.2vh) 0 0;font-weight:600;font-size:clamp(1.05rem,min(2.6vw,3vh),1.9rem);line-height:1.22;letter-spacing:-.035em;color:var(--w100);text-wrap:balance}
+.statement span{display:block}
+h1 span,.statement span{color:var(--w100)}
+
+.details{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:min(.8rem,1vh) 2rem;margin:min(4rem,3.4vh) 0 0;padding-top:min(1.4rem,1.8vh);border-top:1px solid var(--hair);font-size:clamp(.9rem,min(1.5vw,2.1vh),1.125rem);line-height:1.35}
+.details dt{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--w60)}
+.details dd{margin:0;font-weight:500;color:var(--w100);overflow-wrap:anywhere}
+
+.ask{margin:min(3.4rem,3.4vh) 0 0}
+.cta{font-family:var(--sans);font-weight:600;font-size:clamp(.95rem,2.2vh,1.15rem);letter-spacing:-.02em;color:var(--ink);background:var(--w100);border:0;border-radius:999px;padding:clamp(.65rem,1.8vh,1.05rem) clamp(1.6rem,3vh,2rem);cursor:pointer}
+.cta:hover{opacity:.86}
+/* When the dawn has finished, the button takes one breath, then keeps a slow halo. */
+@keyframes arrive{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgb(var(--fg) / .3)}70%,100%{box-shadow:0 0 0 1rem rgb(var(--fg) / 0)}}
+.cta.live{animation:arrive .9s ease-out 1,halo 2.8s ease-out .4s infinite}
+.req{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem 1.5rem;max-width:40rem;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.0001;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.req,.done,.cta.live,.noise{animation:none}}
+.field{flex:1 1 12rem;min-width:0}
+.field input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--w42);border-radius:0;color:var(--w100);font-family:var(--sans);font-size:1.1rem;letter-spacing:-.02em;padding:.6rem 0;outline:none}
+.field input::placeholder{color:var(--w42)}
+.field input:focus{border-bottom-color:var(--w100)}
+.send{flex:none;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--w100);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,2.6vw,1.75rem);color:var(--w100);animation:rise .6s ease-out both}
+.note{margin:.9rem 0 0;font-size:.95rem;color:var(--w60)}
+:focus-visible{outline:1px solid var(--w100);outline-offset:4px;border-radius:4px}
+
+.teams{margin:min(3.2rem,3.4vh) 0 0}
+.teams-label{margin:0 0 min(.6rem,.8vh);font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(.9rem,min(1.5vw,2.1vh),1.125rem);color:var(--w60)}
+.teams li{color:var(--w85)}
+.teams ul{list-style:none;margin:0;padding:0;display:grid;gap:min(.35rem,.4vh);font-weight:500;font-size:clamp(.9rem,min(1.5vw,2.1vh),1.125rem);line-height:1.35;color:var(--w85)}
+
+/* Desktop: the words on the left, the vine on the right. */
+@media (min-width:900px) and (min-aspect-ratio:5/4) and (min-height:560px){
+  .inner{max-width:76rem}
+  .lead,.facts{max-width:35rem}
+  .vine{right:max(0px,calc((100vw - 76rem)/2 - 2rem - 7vh));opacity:1}
+}
+@media (min-width:1200px) and (min-aspect-ratio:5/4) and (min-height:560px){
+  .vine{-webkit-mask-image:none;mask-image:none}
+}
+/* A phone on its side: two columns of words, the vine faint behind them. */
+@media (min-width:700px) and (min-aspect-ratio:4/3) and (max-height:559px){
+  .inner{max-width:76rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(2.5rem,6vw,6rem);align-items:end}
+  h1{font-size:clamp(2.6rem,min(8.4vw,14vh),7.6rem)}
+  .lede{font-size:clamp(1.2rem,min(2.6vw,4.2vh),2.3rem)}
+  .statement{font-size:clamp(1.05rem,min(2vw,3.3vh),1.9rem)}
+  .teams{margin-top:0}
+  .teams-label,.teams ul,.details{font-size:clamp(.9rem,min(1.4vw,2.3vh),1.2rem)}
+  .vine{right:0;opacity:.3}
+}
+/* Too small to hold it all: let the page scroll normally. */
+@media (max-height:520px) and (max-aspect-ratio:4/3){
+  .stage{height:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+<div class="sheen"></div>
+<div class="glow"></div>
+<canvas class="vine" id="vine" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<div class="noise" id="noise"></div>
+<main class="invite">
+  <div class="inner">
+    <div class="lead">
+    <h1 class="blk ink"><span class="tone">Cambridge</span><span class="i tone">House</span></h1>
+    <p class="tag blk ink">FR8 alumni</p>
+    <p class="lede blk ink">Open for a day.</p>
+    <p class="statement blk ink"><span class="tone">We're selective about who visits.</span> <span class="tone">What's being built here will shift the timeline.</span></p>
+    </div>
+    <div class="facts">
+    <div class="teams blk">
+      <p class="teams-label tone ink">In the house</p>
+      <ul>
+        <li class="tone ink">eyewear to measure focus</li>
+        <li class="tone ink">bio memory chips</li>
+        <li class="tone ink">the physical world compiler</li>
+        <li class="tone ink">light-controlled enzymatic DNA printing</li>
+        <li class="tone ink">modular consumer hardware</li>
+        <li class="tone ink">a new general-purpose architecture for computing</li>
+      </ul>
+    </div>
+    <dl class="details blk">
+      <dt class="tone ink">When</dt><dd class="tone ink">Thursday 3 December, 1-6pm</dd>
+      <dt class="tone ink">Where</dt><dd class="tone ink">Shared privately</dd>
+    </dl>
+    <div class="ask blk">
+      <button type="button" class="cta tone" id="open-form">Request a visit</button>
+      <form class="req" id="req" name="visit" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="visit">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="field" for="req-name"><span class="sr">Name</span><input id="req-name" name="name" placeholder="Name" autocomplete="name" required maxlength="120"></label>
+        <label class="field" for="req-email"><span class="sr">Email</span><input id="req-email" name="email" type="email" placeholder="Email" autocomplete="email" required maxlength="160"></label>
+        <button type="submit" class="send" id="send" aria-label="Send">&rarr;</button>
+      </form>
+      <p class="done" id="done" role="status" hidden>Noted. We'll be in touch.</p>
+      <p class="note" id="note" role="alert" hidden></p>
+    </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+(function(){
+  var openBtn = document.getElementById('open-form');
+  var form = document.getElementById('req');
+  var nameIn = document.getElementById('req-name');
+  var emailIn = document.getElementById('req-email');
+  var send = document.getElementById('send');
+  var done = document.getElementById('done');
+  var note = document.getElementById('note');
+  /* On claude.ai this page is the preview; the live copy (on its own site) receives requests. */
+  var isPreview = !!(window.claude && typeof window.claude.use === 'function');
+
+  openBtn.addEventListener('click', function(){
+    openBtn.hidden = true; form.hidden = false;
+    try { nameIn.focus({ preventScroll: true }); } catch(e) { nameIn.focus(); }
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    note.hidden = true;
+    if (!nameIn.value.trim() || !emailIn.checkValidity()) { (nameIn.value.trim() ? emailIn : nameIn).focus(); return; }
+    if (isPreview) { note.textContent = 'This is the preview. Requests go through on the live page.'; note.hidden = false; return; }
+    send.disabled = true;
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      .then(function(r){ if (!r.ok) throw new Error(String(r.status)); form.hidden = true; done.hidden = false; })
+      .catch(function(){ send.disabled = false; note.textContent = "That didn't go through. Try again in a moment."; note.hidden = false; });
+  });
+})();
+</script>
+
+<script>
+/* The vine and the dawn, drawn on a canvas. One clock, t, in seconds from launch, drives everything: the stem grows, buds appear along it, each flower opens, and the light rises from the bottom of the page.
+   Each flower is a trumpet-shaped surface seen at an angle and drawn the way an X-ray shows it: hundreds of fine translucent fibres running from the base to the rim, which pile up where the petal folds or turns edge-on. o = 0 is a furled, twisted bud; o = 1 is the open flower. */
+(function(){
+  var root=document.documentElement,stage=document.getElementById('stage'),cv=document.getElementById('vine');
+  if(!stage||!cv||!cv.getContext||!window.requestAnimationFrame){root.classList.add('shown');return}
+  var ctx=cv.getContext('2d'),PI=Math.PI,TAU=PI*2,K=1,qx=0,qy=0;
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function clamp(x){return x<0?0:x>1?1:x}
+  function ss(a,b,x){x=clamp((x-a)/(b-a));return x*x*(3-2*x)}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function eo(x){return 1-Math.pow(1-x,3)}
+  function pop(x){var c=1.4,y=x-1;return 1+(c+1)*y*y*y+c*y*y}
+  function mix(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+  function rgb(c){return 'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')'}
+  function rgba(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a<0?0:a>1?1:a).toFixed(3)+')'}
+  function tri(c){return Math.round(c[0])+' '+Math.round(c[1])+' '+Math.round(c[2])}
+  /* A fixed seed, so the vine looks the same on every visit. */
+  var seed=20261203;
+  function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+
+  /* Colours, each as [in the dark, on paper] */
+  var INK=[11,11,11],PAPER=[219,222,213],LIGHT=[242,242,240],NAVY=[22,33,43];
+  var FIB=[[206,236,244],[62,112,146]],BODY=[[64,118,136],[138,184,210]],THRO=[[236,250,255],[250,252,249]],STEM=[[92,146,162],[40,64,76]],LEAF=[[34,72,86],[150,186,202]],VEIN=[[150,202,216],[56,98,120]];
+  function col(C,l){return mix(C[0],C[1],l)}
+
+  /* The timeline, in seconds */
+  var GROW0=.05,GROWD=1.1,DR=2.5,FW=420,END=3.8,ENTER=[.05,.2,.38,.56,.78,.98,1.18];
+  function arrive(fr){return GROW0+GROWD*(1-Math.sqrt(1-clamp(fr)))}
+
+  /* The main stem, sampled once, with a slight wander so it is not a perfect curve */
+  var PATH=[];
+  (function(){
+    var SEG=[[[400,1010],[372,820],[432,640],[414,452]],[[414,452],[396,264],[470,205],[560,120]],[[560,120],[588,96],[636,84],[682,82]]],len=0,prev=null;
+    SEG.forEach(function(q,si){for(var i=si?1:0;i<=60;i++){var t=i/60,m=1-t,x=m*m*m*q[0][0]+3*m*m*t*q[1][0]+3*m*t*t*q[2][0]+t*t*t*q[3][0],y=m*m*m*q[0][1]+3*m*m*t*q[1][1]+3*m*t*t*q[2][1]+t*t*t*q[3][1];
+      if(prev)len+=Math.hypot(x-prev[0],y-prev[1]);prev=[x,y];PATH.push({x:x,y:y,l:len})}});
+    PATH.forEach(function(p,i){p.s=p.l/len;var a=PATH[Math.max(i-1,0)],b=PATH[Math.min(i+1,PATH.length-1)],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;p.nx=-dy/d;p.ny=dx/d;
+      var w=(3.2*Math.sin(TAU*2.2*p.s+.6)+1.8*Math.sin(TAU*5.3*p.s+2.1))*(1-.5*p.s);p.wx=p.x+p.nx*w;p.wy=p.y+p.ny*w});
+  })();
+  function sNear(x,y){var b=0,bd=1e9;PATH.forEach(function(p){var d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(d<bd){bd=d;b=p.s}});return b}
+  function stemXY(s){var i=0;while(i<PATH.length-2&&PATH[i+1].s<s)i++;var a=PATH[i],b=PATH[i+1],u=clamp((s-a.s)/((b.s-a.s)||1));return [lerp(a.wx,b.wx,u),lerp(a.wy,b.wy,u)]}
+  function twine(s){return 8*(1-.45*s)*Math.sin(TAU*5.2*s+.8)*ss(.9,.72,s)*ss(0,.03,s)}
+  function ribbon(g,s0,w0,w1,off){
+    var A=[],B=[],i,p,q,u,x,y,s,w,o;
+    for(i=0;i<PATH.length;i++){p=PATH[i];if(p.s<s0)continue;x=p.wx;y=p.wy;s=p.s;
+      if(s>g){q=PATH[i-1];if(!q||q.s>=g)break;u=(g-q.s)/(p.s-q.s);x=lerp(q.wx,p.wx,u);y=lerp(q.wy,p.wy,u);s=g}
+      w=lerp(w0,w1,s)/2;o=off?off(s):0;A.push(x+p.nx*(o+w),y+p.ny*(o+w));B.push(x+p.nx*(o-w),y+p.ny*(o-w));if(s>=g)break}
+    if(A.length<4)return;ctx.beginPath();ctx.moveTo(A[0],A[1]);for(i=2;i<A.length;i+=2)ctx.lineTo(A[i],A[i+1]);for(i=B.length-2;i>=0;i-=2)ctx.lineTo(B[i],B[i+1]);ctx.closePath();ctx.fill()}
+
+  /* Flower stalks, leaf stalks and tendrils */
+  var TWIGS=[];
+  function quad(a,c,b,n){var o=[],i,t,m;for(i=0;i<=n;i++){t=i/n;m=1-t;o.push([m*m*a[0]+2*m*t*c[0]+t*t*b[0],m*m*a[1]+2*m*t*c[1]+t*t*b[1]])}return o}
+  function curl(x,y,ang,k0,k1,n,st){var o=[[x,y]],a=ang,i;for(i=0;i<n;i++){a+=k0+k1*i;x+=Math.cos(a)*st;y+=Math.sin(a)*st;o.push([x,y])}return o}
+  function twig(from,ctrl,to,w){var s=sNear(from[0],from[1]),t0=arrive(s);TWIGS.push({p:quad(stemXY(s),ctrl,to,14),w:w,at:t0,dur:.3});return t0}
+  function tendril(from,ang,k0,k1,n){var s=sNear(from[0],from[1]),a=stemXY(s);TWIGS.push({p:curl(a[0],a[1],ang,k0,k1,n,2.6),w:1.25,at:arrive(s)+.1,dur:.8,tp:1})}
+  function poly(p,u,w,tp){var n=p.length-1,f=u*n,i,a,b,e,m;
+    for(a=0;a<f;a=b){b=tp?Math.min(a+Math.ceil(n/5),n):n;e=Math.min(b,f);m=Math.floor(e);ctx.lineWidth=tp?w*(1-.55*a/n):w;ctx.beginPath();ctx.moveTo(p[a][0],p[a][1]);
+      for(i=a+1;i<=m;i++)ctx.lineTo(p[i][0],p[i][1]);
+      if(m<n&&e>m)ctx.lineTo(lerp(p[m][0],p[m+1][0],e-m),lerp(p[m][1],p[m+1][1],e-m));ctx.stroke()}}
+
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}K=cv.width/790}
+  size();
+  var DENS=Math.max(.55,Math.min(1,K/1.5));
+
+  /* ---------- A flower ---------- */
+  var VS=[0,.1,.2,.3,.4,.5,.6,.7,.78,.85,.9,.94,.97,1],NV=VS.length,KT=6;
+  function Flower(S){
+    var R=S.R,H=R*1.45,Hb=H*1.02,TW=2.7*(S.rot<0?-1:1),i,k,j;
+    /* The rim is never a clean circle: five shallow lobes, plus a few slower and faster waves, in and out and up and down. */
+    var hr=[[2,.03],[3,.028],[7,.018],[9,.012]].map(function(q){return [q[0],q[1]*(.6+.8*rnd()),rnd()*TAU]});
+    var hz=[[3,.08],[4,.06],[6,.045],[8,.03]].map(function(q){return [q[0],q[1]*(.6+.8*rnd()),rnd()*TAU]});
+    var ph=rnd()*TAU,as=rnd()*TAU;
+    function mk(u,a,w){var rr=1+.04*Math.cos(5*(u-ph))+.045*Math.cos(u-as),zz=0;hr.forEach(function(q){rr+=q[1]*Math.cos(q[0]*u+q[2])});hz.forEach(function(q){zz+=q[1]*Math.cos(q[0]*u+q[2])});return {u:u,rr:rr,zz:zz,a:a,w:w}}
+    var n=Math.round((150+R*1.25)*DENS),mer=[],ribs=[],sep=[],sta=[];
+    for(i=0;i<n;i++)mer.push(mk((i+rnd()*.9)/n*TAU,.55+rnd()*.9,.5+rnd()*.55));
+    for(k=0;k<5;k++)for(i=0;i<7;i++)ribs.push(mk(ph+k*TAU/5+(rnd()-.5)*.1,1.25,.6+rnd()*.4));
+    for(k=0;k<5;k++)sep.push({u:k*TAU/5+rnd()*.5,l:R*(.3+.14*rnd()),c:.25+.6*rnd()});
+    for(k=0;k<5;k++)sta.push({a:rnd()*TAU,r:R*(.018+.03*rnd()),h:H*(.8+.13*rnd())});
+    var ro=[],v3=[],ho=[],v5=[],rb=[],hb=[],tw=[];
+    for(j=0;j<NV;j++){var v=VS[j];ro[j]=R*(.07+.93*v*v);v3[j]=v*v*v;ho[j]=H*(1-Math.pow(1-v,1.7))-R*.035*Math.pow(v,14);v5[j]=v3[j]*v*v;rb[j]=R*(.05*(1-v)+.21*Math.sin(PI*Math.pow(v,.78)));hb[j]=Hb*v}
+    var r0=S.rot*PI/180,u0=S.tau*PI/180;
+    this.S=S;this.sx=S.x+ho[KT]*Math.sin(r0)*Math.cos(u0);this.sy=S.y-ho[KT]*Math.cos(r0)*Math.cos(u0);
+    this.draw=function(o,lam,ap){
+      if(ap<=0)return;
+      var e=o,sc=ap*lerp(.9,1,e),rot=(S.rot+S.dr*(1-e))*PI/180,tau=lerp(S.tau*.45,S.tau,e)*PI/180,
+          c=Math.cos(rot),s=Math.sin(rot),st=Math.sin(tau),ct=Math.cos(tau),ux=c,uy=s,vx=-st*s,vy=st*c,ax=s*ct,ay=-c*ct,x0=S.x,y0=S.y,
+          r,h,uu,cu,su,tws=TW*Math.pow(1-e,1.5),g;
+      for(j=0;j<NV;j++)tw[j]=tws*VS[j];
+      function pt(m,j){r=lerp(rb[j],ro[j]*(1+(m.rr-1)*v3[j]),e);h=lerp(hb[j],ho[j]+R*m.zz*v5[j],e);uu=m.u+tw[j];cu=Math.cos(uu);su=Math.sin(uu);
+        qx=x0+sc*(r*(cu*ux+su*vx)+h*ax);qy=y0+sc*(r*(cu*uy+su*vy)+h*ay)}
+      function rim(j){ctx.beginPath();for(i=0;i<n;i++){pt(mer[i],j);if(i)ctx.lineTo(qx,qy);else ctx.moveTo(qx,qy)}ctx.closePath()}
+      var fib=rgb(col(FIB,lam)),body=col(BODY,lam),thr=col(THRO,lam),hT=lerp(hb[KT],ho[KT],e)*sc,Tx=x0+hT*ax,Ty=y0+hT*ay;
+
+      /* 1. The tube, or the whole bud, as a soft wash */
+      var vmax=lerp(1,.62,e)+1e-6,A=[],B=[];
+      for(j=0;j<NV&&VS[j]<=vmax;j++){r=lerp(rb[j],ro[j],e)*sc;h=lerp(hb[j],ho[j],e)*sc;A.push(x0+h*ax-r*ux,y0+h*ay-r*uy);B.push(x0+h*ax+r*ux,y0+h*ay+r*uy)}
+      ctx.beginPath();ctx.moveTo(A[0],A[1]);for(j=2;j<A.length;j+=2)ctx.lineTo(A[j],A[j+1]);for(j=B.length-2;j>=0;j-=2)ctx.lineTo(B[j],B[j+1]);ctx.closePath();
+      ctx.fillStyle=rgb(body);ctx.globalAlpha=lerp(.5,.34,e);ctx.fill();
+
+      /* 2. The open face of the flower, paler toward the throat and denser at the rim */
+      if(e>.08){rim(NV-1);var gr=ctx.createRadialGradient(Tx,Ty,0,Tx,Ty,R*sc*1.05),ba=ss(.08,.5,e)*lerp(.62,.52,lam);
+        gr.addColorStop(0,rgba(body,ba*.34));gr.addColorStop(.5,rgba(body,ba*.74));gr.addColorStop(1,rgba(body,ba));ctx.fillStyle=gr;ctx.globalAlpha=1;ctx.fill()}
+
+      /* 3. The fibres */
+      var fe=lerp(.38,1,e),aT=lerp(.17,lerp(.17,.06,lam),e)*fe,aL=lerp(.2,.17,lam)*fe;
+      ctx.strokeStyle=fib;ctx.lineCap='round';ctx.lineJoin='round';
+      function fibre(m,ka){
+        ctx.lineWidth=m.w;ctx.globalAlpha=Math.min(1,aT*m.a*ka);ctx.beginPath();pt(m,0);ctx.moveTo(qx,qy);for(j=1;j<=KT;j++){pt(m,j);ctx.lineTo(qx,qy)}ctx.stroke();
+        ctx.globalAlpha=Math.min(1,aL*m.a*ka);ctx.beginPath();ctx.moveTo(qx,qy);for(j=KT+1;j<NV;j++){pt(m,j);ctx.lineTo(qx,qy)}ctx.stroke()}
+      for(i=0;i<n;i++)fibre(mer[i],1);
+
+      /* 4. Light in the throat */
+      var te=ss(.25,.8,e);
+      if(te>0){ctx.save();ctx.translate(Tx,Ty);ctx.rotate(rot);ctx.scale(1,Math.max(st,.4));var rg=ctx.createRadialGradient(0,0,0,0,0,R*sc*lerp(.3,.37,lam));
+        rg.addColorStop(0,rgba(thr,te*lerp(.6,.9,lam)));rg.addColorStop(.4,rgba(thr,te*lerp(.28,.45,lam)));rg.addColorStop(1,rgba(thr,0));
+        ctx.fillStyle=rg;ctx.globalAlpha=1;ctx.beginPath();ctx.arc(0,0,R*sc*.46,0,TAU);ctx.fill();ctx.restore()}
+
+      /* 5. The five ribs, which read as a star in the open flower and as the spiral on the bud */
+      ctx.strokeStyle=fib;for(i=0;i<ribs.length;i++)fibre(ribs[i],lerp(1,1.15,e));
+
+      /* 6. The rim */
+      if(e>.08){var re=ss(.08,.6,e);rim(NV-1);ctx.lineWidth=3.4;ctx.globalAlpha=.1*re;ctx.stroke();ctx.lineWidth=.85;ctx.globalAlpha=lerp(.55,.5,lam)*re;ctx.stroke();
+        rim(NV-2);ctx.lineWidth=.6;ctx.globalAlpha=.16*re;ctx.stroke()}
+
+      /* 7. Stamens */
+      var so=ss(.5,.9,e);
+      if(so>0)sta.forEach(function(q){var ca=Math.cos(q.a),sa=Math.sin(q.a),dx=ca*ux+sa*vx,dy=ca*uy+sa*vy,h0=H*.45,
+          xa=x0+sc*(q.r*.3*dx+h0*ax),ya=y0+sc*(q.r*.3*dy+h0*ay),xb=x0+sc*(q.r*dx+q.h*ax),yb=y0+sc*(q.r*dy+q.h*ay);
+        ctx.strokeStyle=rgb(thr);ctx.globalAlpha=so*.75;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.stroke();
+        ctx.globalAlpha=so;ctx.fillStyle=rgb(thr);ctx.beginPath();ctx.ellipse(xb,yb,R*.017*sc,R*.036*sc,rot,0,TAU);ctx.fill();
+        if(lam>.3){ctx.strokeStyle=fib;ctx.globalAlpha=so*.55*lam;ctx.lineWidth=.5;ctx.stroke()}});
+
+      /* 8. Sepals: five narrow, pointed leaves that hold the base */
+      ctx.fillStyle=rgb(col(STEM,lam));ctx.globalAlpha=.86;
+      sep.forEach(function(q){var ca=Math.cos(q.u),sa=Math.sin(q.u),tx=-sa*ux+ca*vx,ty=-sa*uy+ca*vy,rx=ca*ux+sa*vx,ry=ca*uy+sa*vy,L=[],Rr=[],ce=q.c*lerp(.2,1,e);
+        for(g=0;g<=8;g++){var t=g/8,hs=q.l*t*(1-.2*ce*t*t)-R*.015,vb=clamp(hs/Hb),hug=R*(.05*(1-vb)+.21*Math.sin(PI*Math.pow(vb,.78)))+R*.012,opn=R*.075+q.l*(.16*t+ce*.5*t*t*t),rs=lerp(hug,opn,e),
+            ws=R*.062*Math.pow(Math.max(0,Math.sin(PI*Math.pow(t,.6))),.8),bx=x0+sc*(rs*rx+hs*ax),by=y0+sc*(rs*ry+hs*ay);
+          L.push(bx+sc*ws*tx,by+sc*ws*ty);Rr.push(bx-sc*ws*tx,by-sc*ws*ty)}
+        ctx.beginPath();ctx.moveTo(L[0],L[1]);for(g=2;g<L.length;g+=2)ctx.lineTo(L[g],L[g+1]);for(g=Rr.length-2;g>=0;g-=2)ctx.lineTo(Rr[g],Rr[g+1]);ctx.closePath();ctx.fill()});
+    };
+  }
+
+  /* ---------- A heart-shaped leaf ---------- */
+  function Leaf(S){
+    var asym=.9+.2*rnd(),bend=(rnd()-.5)*.22,RH=[[0,0],[.1,.085],[.24,.11],[.4,.04],[.5,-.13],[.505,-.33],[.43,-.53],[.31,-.71],[.17,-.86],[.06,-.955],[0,-1.03]];
+    function J(p,sx){var t=Math.max(0,-p[1]);return [p[0]*sx+(p[0]?(rnd()-.5)*.03:0)+bend*t*t,p[1]+(p[0]?(rnd()-.5)*.02:0)]}
+    function mid(t){return [bend*t*t,-t]}
+    var out=RH.map(function(p){return J(p,1)}).concat(RH.slice(1,-1).reverse().map(function(p){return J(p,-asym)})),veins=[],fine=[];
+    [1,-asym].forEach(function(sx){
+      veins.push([0,0,sx*.16,-.04,sx*.33,.04,.9]);
+      [[.03,.47,-.26],[.2,.44,-.5],[.4,.31,-.7],[.6,.17,-.86]].forEach(function(q){var a=mid(q[0]),ex=sx*q[1]*.93+bend*q[2]*q[2],ey=q[2],cx=sx*q[1]*.6,cy=lerp(-q[0],ey,.3);
+        veins.push([a[0],a[1],cx,cy,ex,ey,.8]);
+        [.4,.62,.84].forEach(function(f){var m=1-f,px=m*m*a[0]+2*m*f*cx+f*f*ex,py=m*m*a[1]+2*m*f*cy+f*f*ey,l=.07+.06*rnd(),an=-PI/2+sx*(.5+.5*rnd());fine.push([px,py,px+Math.cos(an)*l,py+Math.sin(an)*l])})})});
+    this.by=S.by;this.at=0;
+    this.draw=function(ap,lam){
+      if(ap<=0)return;
+      var sc=S.len*ap,lw=1/sc,lf=col(LEAF,lam),vn=rgb(col(VEIN,lam)),n=out.length,i,p0,p1,p2,p3,g;
+      ctx.save();ctx.translate(S.bx,S.by);ctx.rotate(S.rot*PI/180);ctx.scale(sc,sc);
+      ctx.beginPath();ctx.moveTo(out[0][0],out[0][1]);
+      for(i=0;i<n;i++){p0=out[(i-1+n)%n];p1=out[i];p2=out[(i+1)%n];p3=out[(i+2)%n];ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1])}
+      ctx.closePath();g=ctx.createLinearGradient(0,.1,0,-1);g.addColorStop(0,rgba(lf,lerp(.82,.56,lam)));g.addColorStop(1,rgba(lf,lerp(.6,.38,lam)));
+      ctx.fillStyle=g;ctx.globalAlpha=1;ctx.fill();ctx.strokeStyle=vn;ctx.lineWidth=.8*lw;ctx.globalAlpha=.42;ctx.stroke();
+      ctx.lineCap='round';ctx.globalAlpha=.62;ctx.lineWidth=1.2*lw;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(bend*.25,-.5,bend,-1);ctx.stroke();
+      ctx.globalAlpha=.5;veins.forEach(function(q){ctx.lineWidth=q[6]*lw;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.quadraticCurveTo(q[2],q[3],q[4],q[5]);ctx.stroke()});
+      ctx.globalAlpha=.26;ctx.lineWidth=.5*lw;ctx.beginPath();fine.forEach(function(q){ctx.moveTo(q[0],q[1]);ctx.lineTo(q[2],q[3])});ctx.stroke();
+      ctx.restore();
+    };
+  }
+
+  /* ---------- What grows where ---------- */
+  var SPEC=[
+    {x:338,y:985,rot:-72,R:102,tau:34,max:1,dr:10,bd:1.9,from:[399,998],ctrl:[368,1004]},
+    {x:318,y:812,rot:-70,R:108,tau:33,max:1,dr:12,bd:1.9,from:[394,858],ctrl:[356,852]},
+    {x:330,y:452,rot:-62,R:118,tau:36,max:1,dr:16,bd:1.9,from:[414,474],ctrl:[372,482]},
+    {x:500,y:398,rot:55,R:86,tau:28,max:.85,dr:-10,bd:2,from:[415,392],ctrl:[455,412]},
+    {x:432,y:668,rot:58,R:126,tau:44,max:1,dr:-14,bd:1.9,from:[406,706],ctrl:[414,684]},
+    {x:392,y:236,rot:-68,R:68,tau:28,max:.5,dr:8,bd:2,from:[446,247],ctrl:[420,252]},
+    {x:598,y:84,rot:38,R:54,tau:20,max:.12,dr:0,bd:1.7,from:[584,104],ctrl:[592,96]},
+    {x:682,y:82,rot:78,R:52,tau:15,max:.08,dr:0,bd:1.7},
+    {x:612,y:162,rot:112,R:54,tau:20,max:.1,dr:0,bd:1.7,from:[534,145],ctrl:[576,170]}
+  ];
+  var LSPEC=[
+    {from:[398,800],ctrl:[428,808],bx:452,by:838,rot:125,len:150},
+    {from:[413,622],ctrl:[392,618],bx:372,by:628,rot:-100,len:105},
+    {from:[465,220],ctrl:[484,210],bx:500,by:214,rot:80,len:92},
+    {from:[432,288],ctrl:[414,288],bx:402,by:300,rot:-120,len:70},
+    {from:[396,930],ctrl:[414,934],bx:430,by:950,rot:110,len:80}
+  ];
+  var FLOWERS=SPEC.map(function(S){
+    if(S.from)S.at=twig(S.from,S.ctrl,[S.x,S.y],S.R>80?2.7:2.1)+.15;else{var e=stemXY(1);S.x=e[0];S.y=e[1];S.at=arrive(1)-.1}
+    S.bs=S.at+.2;var F=new Flower(S);F.t0=S.bs+(S.max<.3?.6:.35*S.bd);return F});
+  var LEAVES=LSPEC.map(function(S){var L=new Leaf(S);L.cx=S.bx+S.len*.5*Math.sin(S.rot*PI/180);L.cy=S.by-S.len*.5*Math.cos(S.rot*PI/180);L.at=twig(S.from,S.ctrl,[S.bx,S.by],1.7)+.12;return L});
+  tendril([404,748],PI*1.04,-.012,-.0021,72);
+  tendril([520,158],-PI*.62,.012,.0023,68);
+  tendril([398,905],-.12,.012,.0022,70);
+
+  /* Where the stem is at each height, for colouring it as the light reaches it */
+  var STEMX=[];(function(){for(var i=0;i<=10;i++){var b=PATH[0],bd=1e9;PATH.forEach(function(p){var d=Math.abs(p.y-i*100);if(d<bd){bd=d;b=p}});STEMX.push(b.wx)}})();
+
+  /* ---------- One frame ---------- */
+  var blks=[].slice.call(document.querySelectorAll('.blk')),tones=[].slice.call(document.querySelectorAll('.blk,.tone')),inks=[].slice.call(document.querySelectorAll('.ink')),settled=false,dawn=!reduce;
+  inks.forEach(function(b){b.__k=b.matches('.tag,.teams-label,dt')?.64:b.matches('.lede,li')?.86:1});
+  if(dawn)root.classList.add('dawn');
+  function render(t){
+    /* Dawn comes out of the flowers. Each one lets out a pool of light from its throat as it opens; the pools grow, merge and flood the page. lit(x,y) is how light the page is at a point, from 0 to 1. */
+    var sr=stage.getBoundingClientRect(),cr=cv.getBoundingClientRect(),W=sr.width||1,Hh=sr.height||1,vs=cr.width/790,ox=cr.left-sr.left,oy=cr.top-sr.top,
+        Rc=Math.hypot(W,Hh)*1.05+FW,src=[],i,j,tm=0;
+    FLOWERS.forEach(function(F){var x=clamp((t-F.t0)/DR);if(x>0){var r=Rc*(.15*x+.85*x*x);src.push({x:ox+F.sx*vs,y:oy+F.sy*vs,r:r,w:Math.max(60,Math.min(FW,r*.55))})}});
+    function fall(s,d){return 1-ss(0,1,(d-(s.r-s.w))/s.w)}
+    function lit(x,y){var k=1,q;for(q=0;q<src.length;q++)k*=1-fall(src[q],Math.hypot(x-src[q].x,y-src[q].y));return 1-k}
+    function litV(xu,yu){return lit(ox+xu*vs,oy+yu*vs)}
+    /* One pool as a CSS gradient centred at (cx,cy). "steep" is the version used inside the words, which crosses over more quickly so they are never grey on grey for long. */
+    function pool(s,cx,cy,c,steep){var ds=[0,s.r-s.w,s.r-.75*s.w,s.r-.5*s.w,s.r-.25*s.w,s.r],o=[],prev=-1,q,d,a;
+      for(q=0;q<ds.length;q++){d=ds[q];if(d<0||d<=prev)continue;a=fall(s,d);if(steep)a=ss(.3,.72,a);o.push('rgba('+c+','+a.toFixed(3)+') '+d.toFixed(1)+'px');prev=d}
+      return 'radial-gradient(circle at '+cx.toFixed(1)+'px '+cy.toFixed(1)+'px,'+o.join(',')+')'}
+    for(i=0;i<5;i++)for(j=0;j<3;j++)tm+=lit(W*(i+.5)/5,Hh*(j+.5)/3)/15;
+    var full=lit(0,0)>.999&&lit(W,0)>.999&&lit(0,Hh)>.999&&lit(W,Hh)>.999,dark=1-tm;
+    stage.style.background=full?rgb(PAPER):src.length?src.map(function(q){return pool(q,q.x,q.y,'219,222,213')}).join(',')+','+rgb(INK):rgb(INK);
+    root.style.setProperty('--bg-a',tri(mix(INK,PAPER,tm)));
+    root.style.setProperty('--bg-b',tri(mix(INK,PAPER,tm)));
+    root.style.setProperty('--dark',dark.toFixed(2));
+    root.style.setProperty('--lit',(tm*tm).toFixed(2));
+    root.style.setProperty('--grain',lerp(.06,.34,tm).toFixed(2));
+    root.style.setProperty('--noise',lerp(.1,.3,tm).toFixed(3));
+    root.style.colorScheme=tm>.5?'light':'dark';
+    cv.style.filter=dark>.03?'drop-shadow(0 0 '+(6*dark).toFixed(1)+'px rgba(150,206,228,'+(.34*dark).toFixed(2)+'))':'none';
+    /* Rules, the button and anything not filled with the light itself take one colour from the light at their centre. */
+    tones.forEach(function(b){
+      var r=b.getBoundingClientRect(),s=ss(.3,.72,lit((r.left+r.right)/2-sr.left,(r.top+r.bottom)/2-sr.top));
+      b.style.setProperty('--fg',tri(mix(LIGHT,NAVY,s)));
+      b.style.setProperty('--inv',tri(mix(INK,PAPER,s)));
+    });
+    /* The words are filled with a copy of the same pools of light, so each letter turns from white to navy exactly where the front passes through it. */
+    if(dawn&&!settled)inks.forEach(function(b){
+      var r=b.getBoundingClientRect(),k=b.__k,c0=rgb(mix(INK,LIGHT,k)),m1=mix(PAPER,NAVY,k),c1=(m1[0]|0)+','+(m1[1]|0)+','+(m1[2]|0),lay=[],all=false,q,s,cx,cy,dmin,dmax;
+      for(q=0;q<src.length&&!all;q++){s=src[q];cx=s.x+sr.left;cy=s.y+sr.top;
+        dmin=Math.hypot(Math.max(r.left-cx,0,cx-r.right),Math.max(r.top-cy,0,cy-r.bottom));
+        dmax=Math.hypot(Math.max(cx-r.left,r.right-cx),Math.max(cy-r.top,r.bottom-cy));
+        if(fall(s,dmax)>=.72)all=true;else if(fall(s,dmin)>.3)lay.push(pool(s,cx-r.left,cy-r.top,c1,1))}
+      b.style.backgroundImage=all?'linear-gradient(rgb('+c1+'),rgb('+c1+'))':(lay.length?lay.join(',')+',':'')+'linear-gradient('+c0+','+c0+')';
+    });
+    if(!settled)blks.forEach(function(b,i){var u=clamp((t-ENTER[i])/.7);b.style.opacity=ss(0,1,u).toFixed(2);b.style.transform='translateY('+((1-eo(u))*12).toFixed(1)+'px)'});
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(K,0,0,K,0,0);
+    var g=1-Math.pow(1-clamp((t-GROW0)/GROWD),2);
+    if(g>0){
+      var sgr=ctx.createLinearGradient(0,0,0,1000);for(i=0;i<=10;i++)sgr.addColorStop(i/10,rgb(col(STEM,litV(STEMX[i],i*100))));
+      ctx.fillStyle=sgr;ctx.strokeStyle=sgr;ctx.globalAlpha=.95;ctx.lineCap='round';ctx.lineJoin='round';
+      ribbon(g,0,5.4,1.7,null);ribbon(Math.min(g,.9),.004,3.4,1.3,twine);
+      TWIGS.forEach(function(w){var u=eo(clamp((t-w.at)/w.dur));if(u>0)poly(w.p,u,w.w,w.tp)});
+    }
+    LEAVES.forEach(function(L){L.draw(pop(clamp((t-L.at)/.55)),litV(L.cx,L.cy))});
+    FLOWERS.forEach(function(F){var S=F.S,q=.6*S.R,la=(litV(F.sx,F.sy)+litV(F.sx+q,F.sy)+litV(F.sx-q,F.sy)+litV(F.sx,F.sy+q)+litV(F.sx,F.sy-q))/5;F.draw(S.max*ss(0,1,clamp((t-S.bs)/S.bd)),la,pop(clamp((t-S.at)/.4)))});
+    ctx.globalAlpha=1;
+  }
+
+  /* ---------- The clock ---------- */
+  var elapsed=0,last=0,started=false;
+  function finish(){settled=true;blks.forEach(function(b){b.style.opacity='';b.style.transform=''});inks.forEach(function(b){b.style.backgroundImage=''});root.classList.remove('dawn');root.classList.add('shown');var c=document.getElementById('open-form');if(c&&!reduce)c.classList.add('live')}
+  function frame(now){
+    if(!last)last=now;elapsed+=Math.min(now-last,64);last=now;
+    var t=elapsed/1000;
+    if(t>=END){render(END);finish();return}
+    render(t);window.requestAnimationFrame(frame);
+  }
+  function go(){if(started)return;started=true;if(reduce){render(END);finish()}else window.requestAnimationFrame(frame)}
+  render(0);
+  /* Wait briefly for the typefaces, so the name does not change shape mid-entrance. */
+  if(document.fonts&&document.fonts.load&&window.Promise){Promise.all(['400 1em "Libre Caslon Display"','italic 400 1em "Libre Caslon Text"','500 1em Inter','600 1em Inter'].map(function(f){return document.fonts.load(f)})).then(go,go);setTimeout(go,600)}else go();
+  window.addEventListener('resize',function(){size();if(settled)render(END)});
+
+  /* ---------- The moving grain ---------- */
+  /* Plain, even grain in the flower's own blues: pale grains show on the dark page, deep ones on the paper. It is drawn at the screen's own pixel size and redrawn if that changes (zooming), because stretched grain turns into a visible grid. */
+  (function(){
+    var nz=document.getElementById('noise'),lastD=0;if(!nz)return;
+    function gen(){
+      var dp=Math.min(window.devicePixelRatio||1,3);if(dp===lastD)return;lastD=dp;
+      var T=dp>2?256:384,N=Math.max(64,Math.round(T*dp)),c=document.createElement('canvas');c.width=c.height=N;
+      var x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data,PAL=[[224,243,250],[160,206,230],[98,152,180],[24,44,60]],n=N*N,k,r,q,p;
+      for(k=0;k<n;k++){r=Math.random();q=Math.random();p=q<.48?PAL[0]:q<.64?PAL[1]:q<.78?PAL[2]:PAL[3];d[k*4]=p[0];d[k*4+1]=p[1];d[k*4+2]=p[2];d[k*4+3]=Math.round(255*r*r*.75)}
+      x.putImageData(im,0,0);
+      try{nz.style.backgroundSize=T+'px '+T+'px';nz.style.backgroundImage='url('+c.toDataURL('image/png')+')'}catch(err){}
+    }
+    gen();window.addEventListener('resize',gen);
+  })();
+})();
+</script>
+
+</body>
+</html>

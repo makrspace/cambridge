@@ -1,0 +1,72 @@
+Cambridge House invite page: hosting notes
+
+
+What this is
+
+One page in one file, index.html. There is nothing to build or install: put
+index.html online as the home page of the site. This notes file does not need
+to go online.
+
+The page loads its fonts from Google Fonts. Everything else is inside the file.
+
+What you should see once it is live: the page opens dark, a vine grows on the
+right and its flowers light the page, and after about four seconds the text and
+a "Request a visit" button sit on a pale background. It fits one screen with no
+scrolling, on phones and laptops.
+
+
+The form
+
+"Request a visit" asks for a name and an email. The page sends them as a form
+post to the site's own address ("/"), in the format Netlify Forms expects, so
+Netlify is the simplest place to host it:
+
+1. Deploy index.html to Netlify (a folder holding just that file is enough).
+2. In the site's Forms section, select "Enable form detection".
+3. Deploy once more. Netlify only scans for forms on deploys made after
+   detection is switched on. The form is named "visit".
+4. Go to Forms > Submission notifications > Add notification, and have each new
+   request emailed to the organiser. Netlify asks an address outside the team
+   to confirm first.
+5. Open the live page, send a test request, and check that it arrives.
+
+
+Hosting somewhere other than Netlify
+
+The page will display anywhere, but the form needs somewhere to send to. Near
+the bottom of index.html there is a line that starts
+
+    fetch('/', { method: 'POST'
+
+Change '/' to the address of your form service or your own endpoint. The
+request is an ordinary form post (Content-Type
+application/x-www-form-urlencoded) with four fields:
+
+    name        what the visitor typed
+    email       what the visitor typed
+    form-name   always "visit"
+    bot-field   a spam trap that real visitors leave empty
+
+Any response in the 200 range shows the visitor "Noted. We'll be in touch."
+Anything else shows "That didn't go through. Try again in a moment." If the
+endpoint is on another domain it has to allow cross-origin requests, or the
+page will report a failure even when the request was received.
+
+
+Test before the link goes out
+
+Some servers answer a form post to a plain page with "OK" even though nothing
+was saved. The visitor would then see "Noted. We'll be in touch." and the
+request would be lost. Please do not share the link until a test request has
+reached a real inbox. Send one from a phone as well, typing with the on-screen
+keyboard, since most people will open the invite on a phone.
+
+On Netlify, a request that seems to be missing may be in the form's spam list.
+
+
+Good to know
+
+- The page asks search engines not to list it (the "noindex" tag near the top
+  of the file). Please leave that in; the invite is shared privately.
+- Any address or custom domain is fine. Nothing in the page depends on where
+  it lives.
